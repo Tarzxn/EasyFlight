@@ -1,0 +1,14 @@
+global.THREE = require('../package/build/three.cjs');
+global.localStorage = { getItem: () => null, setItem: () => {} };
+global.window = { addEventListener(){} }; global.document = { createElement(){ return { getContext(){ return new Proxy({}, {get:()=>()=>({})}); }, style:{} }; }, getElementById(){return null;}, addEventListener(){} };
+global.performance = require('perf_hooks').performance; global.navigator = {};
+const FS = require('../src/core/util.js');
+for (const f of ['physics/atmosphere.js','aircraft/types.js','physics/engine.js','physics/flightmodel.js','world/terrain.js','world/airports.js','world/world.js','nav/nav.js','nav/autopilot.js','sim/systems.js','sim/sim.js']) eval(require('fs').readFileSync(__dirname+'/../src/'+f,'utf8'));
+FS.Airports.setup(); FS.Nav.setup();
+const f=FS.S.fdm=new FS.FDM(FS.Types.list.a320); FS.Sys.reset(true); f.placeOnGround(0,0,90);
+const S=FS.Sys; S.startSpeedup=3;
+S.autoStart(()=>console.log('DONE'));
+const env={sys:S,hyd:{g:true,b:true,y:true},apuFF:0};
+let t=0; const iv=setInterval(()=>{ for(let i=0;i<30;i++){FS.AP.update(1/120); f.step(1/120,env);} S.update(0.25); t+=0.25;
+ if(Math.round(t*4)%20===0) console.log(t, 'apuN',S.apuN.toFixed(0), S.apuFlap.toFixed(2), 'dc',S.dcPowered(), f.engines.map(e=>e.state+':'+e.n2.toFixed(0)+':'+e.startFault), 'bleed',S.bleedPsi(1), 'ign', f.engines[1].ignition, 'master', f.engines[1].master);
+ if(t>60){clearInterval(iv); process.exit(0);} }, 5);

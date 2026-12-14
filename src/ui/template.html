@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Skydeck Flight Simulator — A320neo & A350-1000</title>
+<meta name="claude:search" content="A 3D flight simulator that runs in the browser, with Airbus A320neo and A350-1000 airliners. Fly from a working glass cockpit with autopilot, FMS, ATC, weather, time of day and six airports in a procedural world. Similar in spirit to desktop flight sims such as MSFS.">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="rainOverlay"></canvas>
+<div id="loading"><div class="lbox"><div class="logo big">✈</div><h1>SKYDECK</h1><p>Flight Simulator</p><div id="loadbar"><i></i></div><div id="loadtxt">Loading…</div></div></div>
+<div id="menu"></div>
+<div id="flightui" style="display:none">
+  <div id="toolbar"></div>
+  <div id="hud"></div>
+  <div id="msgs"></div>
+  <div id="ribbon"></div>
+  <div id="lesson"></div>
+  <div id="wins"></div>
+  <div id="touch"><div id="tstick"><i></i></div><input id="tthr" type="range" min="0" max="100" value="0" orient="vertical"><button id="tbrk">BRK</button><button id="tgear">GEAR</button><button id="tflu">FLAP−</button><button id="tfld">FLAP+</button><button id="tcam">CAM</button></div>
+  <div class="mscross"></div>
+</div>
+<div id="crash"></div>
+<div id="fps"></div>
+<script>/*__JS__*/</script>
+</body>
+</html>
